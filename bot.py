@@ -1,4 +1,5 @@
 import telebot
+import os
 from telebot.types import ReplyKeyboardMarkup, KeyboardButton
 from config import API_TOKEN
 from logic import generate_image
@@ -21,7 +22,7 @@ def gen_markup(rows):
 
 @bot.message_handler(commands=['help', 'start'])
 def send_welcome(message):
-    bot.reply_to(message, "Я бот который может сгенерировать картинку по промпту.\nВ будущем можно будет использовать команду /params длля настройки\nПока пробуй просто написать промпт")
+    bot.reply_to(message, "Я бот который может сгенерировать картинку по промпту.\nВ будущем можно будет использовать команду /params длля настройки.\nПока пробуй просто написать промпт(лучше на английском).")
     
 @bot.message_handler(commands=['params'])
 def set_params(message):
@@ -75,9 +76,16 @@ def set_model(message):
 
 @bot.message_handler(func=lambda message: True)
 def echo_message(message):
+    status_msg = bot.send_message(message.chat.id, "Генерация картинки...")
+    bot.send_chat_action(message.chat.id, 'upload_photo')
+    
     generate_image(message.text, px_y, px_x, model, APIkey)
+
     with open("response.jpg", "rb") as file:
         bot.send_photo(message.chat.id, file)
+
+    os.remove("response.jpg")
+    bot.delete_message(message.chat.id, status_msg.message_id)
 
 
 bot.infinity_polling()
