@@ -13,7 +13,7 @@
 - Type just text; it will be your prompt, wait a moment, and get a picture  
 - Type /params and follow the instructions to set params  
 - Be careful with height and width; don't set them too differently  
-  
+![Exzample for deploy](https://github.com/murmotiklapka/TGAiimages/blob/main/shot_261204_172924.png)
 
 ## Another side  
 
